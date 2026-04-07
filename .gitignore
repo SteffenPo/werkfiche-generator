@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Configuratie met wachtwoorden – NIET naar git!
+config.json
+
+# OS
+.DS_Store
+Thumbs.db

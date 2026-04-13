@@ -98,3 +98,16 @@ class TraccarClient:
             return True
         except Exception:
             return False
+
+    def create_driver(self, naam: str, unique_id: str) -> Dict:
+        """Maakt een nieuwe bestuurder aan in Traccar."""
+        url = f"{self.base_url}/api/drivers"
+        resp = self.session.post(url, json={"name": naam, "uniqueId": unique_id}, timeout=30)
+        resp.raise_for_status()
+        return resp.json()
+
+    def delete_driver(self, driver_id: int) -> None:
+        """Verwijdert een bestuurder uit Traccar."""
+        url = f"{self.base_url}/api/drivers/{driver_id}"
+        resp = self.session.delete(url, timeout=30)
+        resp.raise_for_status()

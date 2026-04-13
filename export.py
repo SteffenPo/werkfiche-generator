@@ -88,7 +88,7 @@ def exporteer_pdf(werkdagen: List[WerkdagData], pad: str):
 
         # Secties bepalen
         secties = rit_secties(wd.regels)
-        werkplaatsen = [t.replace("Werken in ", "") for t, _ in secties if t.startswith("Werken in ")]
+        werkplaatsen = list(dict.fromkeys(t.replace("Werken in ", "") for t, _ in secties if t.startswith("Werken in ")))
         werken_str = ", ".join(werkplaatsen) if werkplaatsen else "–"
 
         eind_uur = wd.regels[-1].tijd.strftime("%H:%M") if wd.regels else "–"
@@ -185,7 +185,7 @@ def exporteer_excel(werkdagen: List[WerkdagData], pad: str):
         ws = wb.create_sheet(title=sheet_naam)
 
         secties = rit_secties(wd.regels)
-        werkplaatsen = [t.replace("Werken in ", "") for t, _ in secties if t.startswith("Werken in ")]
+        werkplaatsen = list(dict.fromkeys(t.replace("Werken in ", "") for t, _ in secties if t.startswith("Werken in ")))
         werken_str = ", ".join(werkplaatsen) if werkplaatsen else "–"
         eind_uur = wd.regels[-1].tijd.strftime("%H:%M") if wd.regels else "–"
 

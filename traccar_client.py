@@ -69,6 +69,29 @@ class TraccarClient:
         except Exception:
             return []
 
+    def get_events(self, device_id: int, date_from: datetime, date_to: datetime,
+                   event_types: List[str] = None) -> List[Dict]:
+        """
+        Haalt events op voor een device (bijv. driverChanged).
+        event_types: lijst van Traccar event-types om te filteren,
+                     bijv. ['driverChanged']. Leeg = alle events.
+        """
+        params = {
+            "deviceId": device_id,
+            "from": date_from.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "to": date_to.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+        if event_types:
+            # Traccar verwacht meerdere 'type' params
+            params["type"] = event_types
+        try:
+            url = f"{self.base_url}/api/reports/events"
+            resp = self.session.get(url, params=params, timeout=30)
+            resp.raise_for_status()
+            return resp.json()
+        except Exception:
+            return []
+
     def test_connection(self) -> bool:
         try:
             self._get("server")
